@@ -417,13 +417,10 @@ public class KeyboardMouseInputWin(
         return (pressed, toggled);
     }
 
-    private static bool IsExtendedKey(VirtualKey virtualKey)
+    internal static bool IsExtendedKey(VirtualKey virtualKey)
     {
         return virtualKey switch
         {
-            VirtualKey.SHIFT or
-            VirtualKey.CONTROL or
-            VirtualKey.MENU or
             VirtualKey.RCONTROL or
             VirtualKey.RMENU or
             VirtualKey.INSERT or
@@ -439,8 +436,7 @@ public class KeyboardMouseInputWin(
             VirtualKey.NUMLOCK or
             VirtualKey.CANCEL or
             VirtualKey.DIVIDE or
-            VirtualKey.SNAPSHOT or
-            VirtualKey.RETURN => true,
+            VirtualKey.SNAPSHOT => true,
             _ => false
         };
     }
